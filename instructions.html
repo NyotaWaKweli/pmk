@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0a0b" />
+<title>Pamoko Videos — Jinsi ya Kulipa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+	--bg: #0a0a0b; --surface: #131316; --surface-2: #1b1b1f;
+	--text: #f4f4f5; --text-dim: #9b9ba4; --text-mute: #63636c;
+	--border: rgba(255,255,255,0.08); --border-strong: rgba(255,255,255,0.16);
+	--accent: #f5a623; --accent-soft: rgba(245,166,35,0.14);
+	--success: #30a46c; --danger: #e5484d;
+	--r-s: 8px; --r-m: 12px; --r-l: 16px;
+	--pad-x: 18px;
+	--ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  [data-theme="light"] {
+	--bg: #ffffff; --surface: #f6f6f7; --surface-2: #ececef;
+	--text: #101012; --text-dim: #5f5f68; --text-mute: #9c9ca4;
+	--border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.16);
+	--accent: #d98a00; --accent-soft: rgba(217,138,0,0.12);
+  }
+
+  html, body { height: 100%; width: 100%; overflow-x: hidden; }
+  body {
+	font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	background: var(--bg); color: var(--text);
+	min-height: 100dvh;
+	-webkit-font-smoothing: antialiased;
+	-webkit-text-size-adjust: 100%;
+	transition: background 0.2s ease, color 0.2s ease;
+	display: flex;
+	justify-content: center;
+  }
+
+  #app {
+	width: 100%;
+	max-width: 640px;
+	display: flex;
+	flex-direction: column;
+	padding-bottom: 40px;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	background: color-mix(in srgb, var(--bg) 90%, transparent);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	border-bottom: 1px solid var(--border);
+	padding: 12px var(--pad-x);
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 56px;
+  }
+  .brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-family: "Space Grotesk", "Inter", sans-serif;
+	font-weight: 700;
+	font-size: 1.15rem;
+	letter-spacing: -0.6px;
+	flex-shrink: 0;
+  }
+  .brand-dot {
+	width: 4px; height: 4px;
+	border-radius: 50%;
+	background: var(--accent);
+	display: inline-block;
+  }
+  .brand span { color: var(--accent); }
+  .brand small {
+	font-family: "Inter", sans-serif;
+	font-size: 0.62rem;
+	text-transform: uppercase;
+	letter-spacing: 1.2px;
+	color: var(--text-mute);
+	font-weight: 600;
+	margin-left: 2px;
+  }
+
+  .header-spacer { flex: 1; }
+
+  .header-controls {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+  }
+
+  .lang-sw {
+	display: inline-flex;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	padding: 3px;
+  }
+  .lang-sw button {
+	padding: 5px 10px;
+	border-radius: 999px;
+	font-family: inherit;
+	font-size: 0.68rem;
+	font-weight: 700;
+	letter-spacing: 0.5px;
+	color: var(--text-mute);
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	transition: all 0.15s var(--ease);
+  }
+  .lang-sw button.active {
+	background: var(--text);
+	color: var(--bg);
+  }
+
+  .icon-btn {
+	width: 36px; height: 36px;
+	border-radius: 9px;
+	background: transparent;
+	border: 1px solid var(--border);
+	color: var(--text-dim);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.15s var(--ease);
+  }
+  .icon-btn:hover { background: var(--surface); color: var(--text); }
+  .icon-btn:active { transform: scale(0.94); }
+  .icon-btn svg { width: 18px; height: 18px; }
+  .icon-stroke {
+	stroke: currentColor;
+	fill: none;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+  }
+
+  /* ─── CONTENT ─── */
+  .content {
+	padding: 24px var(--pad-x) 8px;
+  }
+
+  .title-block {
+	margin-bottom: 28px;
+  }
+  .title-eyebrow {
+	font-size: 0.62rem;
+	text-transform: uppercase;
+	letter-spacing: 1.4px;
+	color: var(--text-mute);
+	font-weight: 600;
+	margin-bottom: 8px;
+  }
+  .title-main {
+	font-family: "Space Grotesk", "Inter", sans-serif;
+	font-size: 1.7rem;
+	font-weight: 700;
+	letter-spacing: -0.6px;
+	line-height: 1.2;
+	margin-bottom: 10px;
+  }
+  .title-sub {
+	font-size: 0.92rem;
+	color: var(--text-dim);
+	line-height: 1.6;
+	max-width: 500px;
+  }
+
+  /* Step cards */
+  .step {
+	border: 1px solid var(--border);
+	border-radius: var(--r-l);
+	background: var(--surface);
+	padding: 20px;
+	margin-bottom: 14px;
+	position: relative;
+	overflow: hidden;
+  }
+  .step-head {
+	display: flex;
+	align-items: flex-start;
+	gap: 14px;
+	margin-bottom: 14px;
+  }
+  .step-num {
+	width: 34px;
+	height: 34px;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background: var(--accent-soft);
+	color: var(--accent);
+	font-family: "Space Grotesk", sans-serif;
+	font-size: 1rem;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--accent);
+  }
+  .step-title {
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.35;
+	letter-spacing: -0.2px;
+	padding-top: 6px;
+	flex: 1;
+  }
+  .step-body {
+	font-size: 0.88rem;
+	line-height: 1.65;
+	color: var(--text-dim);
+  }
+  .step-body strong { color: var(--text); font-weight: 600; }
+
+  /* Callout warning inside a step */
+  .callout {
+	margin-top: 12px;
+	padding: 12px 14px;
+	border-radius: var(--r-m);
+	background: var(--accent-soft);
+	border: 1px solid rgba(245,166,35,0.4);
+	font-size: 0.83rem;
+	line-height: 1.6;
+	color: var(--text);
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+  }
+  .callout svg {
+	width: 16px;
+	height: 16px;
+	color: var(--accent);
+	flex-shrink: 0;
+	margin-top: 2px;
+	stroke: currentColor;
+	fill: none;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+  }
+  .callout-text { flex: 1; }
+  .callout-text strong { color: var(--accent); font-weight: 700; }
+
+  /* Step screenshot */
+  .step-img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: var(--r-m);
+	border: 1px solid var(--border);
+	margin-top: 14px;
+	background: var(--surface-2);
+  }
+
+  /* FAQ */
+  .faq-section {
+	margin-top: 32px;
+  }
+  .faq-title {
+	font-size: 0.62rem;
+	text-transform: uppercase;
+	letter-spacing: 1.4px;
+	color: var(--text-mute);
+	font-weight: 700;
+	margin-bottom: 14px;
+  }
+  .faq-item {
+	border: 1px solid var(--border);
+	border-radius: var(--r-m);
+	background: var(--surface);
+	padding: 16px 18px;
+	margin-bottom: 10px;
+  }
+  .faq-q {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--text);
+	margin-bottom: 6px;
+	line-height: 1.4;
+  }
+  .faq-a {
+	font-size: 0.84rem;
+	color: var(--text-dim);
+	line-height: 1.6;
+  }
+  .faq-a strong { color: var(--text); font-weight: 600; }
+
+  /* Contact CTA */
+  .contact-section {
+	margin-top: 32px;
+	padding: 22px 20px;
+	border-radius: var(--r-l);
+	border: 1px solid var(--border);
+	background: var(--surface);
+	text-align: center;
+  }
+  .contact-title {
+	font-size: 1rem;
+	font-weight: 700;
+	margin-bottom: 6px;
+	letter-spacing: -0.2px;
+  }
+  .contact-desc {
+	font-size: 0.84rem;
+	color: var(--text-dim);
+	line-height: 1.55;
+	margin-bottom: 16px;
+	max-width: 340px;
+	margin-left: auto;
+	margin-right: auto;
+  }
+  .contact-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 22px;
+	background: var(--text);
+	color: var(--bg);
+	border: none;
+	border-radius: 10px;
+	font-size: 0.88rem;
+	font-weight: 700;
+	font-family: inherit;
+	text-decoration: none;
+	cursor: pointer;
+	transition: opacity 0.15s;
+	min-height: 48px;
+  }
+  .contact-btn:hover { opacity: 0.88; }
+  .contact-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  .footer-note {
+	text-align: center;
+	font-size: 0.7rem;
+	color: var(--text-mute);
+	padding: 24px 20px 0;
+	line-height: 1.6;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ─── HEADER ─── -->
+  <header class="header">
+	<div class="brand">
+	  P<span>V</span><span class="brand-dot"></span>
+	  <small>Help</small>
+	</div>
+	<div class="header-spacer"></div>
+	<div class="header-controls">
+	  <div class="lang-sw">
+		<button id="langSw" data-lang="sw">SW</button>
+		<button id="langEn" data-lang="en">EN</button>
+	  </div>
+	  <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+		<svg viewBox="0 0 24 24" id="themeIcon">
+		  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" class="icon-stroke"/>
+		</svg>
+	  </button>
+	  <button class="icon-btn" id="closeBtn" aria-label="Close">
+		<svg viewBox="0 0 24 24">
+		  <path d="M6 6l12 12M18 6L6 18" class="icon-stroke"/>
+		</svg>
+	  </button>
+	</div>
+  </header>
+
+  <!-- ─── CONTENT ─── -->
+  <div class="content">
+
+	<div class="title-block">
+	  <div class="title-eyebrow" id="eyebrow">Msaada</div>
+	  <h1 class="title-main" id="pageTitle">Jinsi ya Kulipa</h1>
+	  <p class="title-sub" id="pageSub">Fuata hatua hizi rahisi jinsi ya kulipia video zote kwenye Pamoko Videos.</p>
+	</div>
+
+	<!-- STEP 1 -->
+	<div class="step">
+	  <div class="step-head">
+		<span class="step-num">1</span>
+		<span class="step-title" id="s1Title">Fungua Pamoko Videos</span>
+	  </div>
+	  <div class="step-body" id="s1Body">
+		Fungua <strong>Pamoko Videos</strong> kwenye Telegram. Gusa video yoyote iliyofungwa (yenye alama ya <strong>🔒</strong>).
+	  </div>
+	  <img class="step-img" id="s1Photo" loading="lazy" alt="Home screen with locked videos"
+		   src="https://i.ibb.co/TDNrvgQH/74-A4-D002-0-AD8-48-E6-B7-DC-7-FBAF42-E4459.jpg" />
+	</div>
+
+	<!-- STEP 2 -->
+	<div class="step">
+	  <div class="step-head">
+		<span class="step-num">2</span>
+		<span class="step-title" id="s2Title">Chagua plan na bofya "Fungua ukurasa wa malipo"</span>
+	  </div>
+	  <div class="step-body" id="s2Body">
+		Utapata chaguo la plan. Chagua plan inayokufaa, kisha bofya <strong>"Fungua ukurasa wa malipo"</strong>.
+	  </div>
+	  <img class="step-img" id="s2Photo" loading="lazy" alt="Plan sheet open"
+		   src="https://i.ibb.co/YBP0sTrZ/80-DA6682-4-C84-4-A68-99-A0-7-F05-B4009-E96.jpg" />
+	</div>
+
+	<!-- STEP 3 -->
+	<div class="step">
+	  <div class="step-head">
+		<span class="step-num">3</span>
+		<span class="step-title" id="s3Title">Weka namba yako ya WhatsApp</span>
+	  </div>
+	  <div class="step-body" id="s3Body">
+		Ukurasa wa malipo wa Snippe utafunguka. Utahitajika kuweka <strong>namba yako ya WhatsApp</strong>.
+	  </div>
+	  <div class="callout">
+		<svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+		<div class="callout-text" id="s3Callout">
+		  <strong>Muhimu:</strong> weka namba ambayo unataka kupokea code. Inaweza kuwa yako au ya mtu mwingine unayemnunulia.
+		</div>
+	  </div>
+	  <img class="step-img" id="s3Photo" loading="lazy" alt="Snippe page with WhatsApp number field"
+		   src="https://i.ibb.co/6RwfrRJX/E819-EA17-F731-413-E-832-C-9-C4-B15-EFA622.jpg" />
+	</div>
+
+	<!-- STEP 4 -->
+	<div class="step">
+	  <div class="step-head">
+		<span class="step-num">4</span>
+		<span class="step-title" id="s4Title">Kamilisha malipo</span>
+	  </div>
+	  <div class="step-body" id="s4Body">
+		Bofya <strong>"Lipa"</strong> kwenye Snippe. Utapokea ujumbe wa USSD kwenye simu yako. Weka PIN yako kuthibitisha malipo.
+	  </div>
+	</div>
+
+	<!-- STEP 5 -->
+	<div class="step">
+	  <div class="step-head">
+		<span class="step-num">5</span>
+		<span class="step-title" id="s5Title">Utapokea ujumbe kwenye WhatsApp</span>
+	  </div>
+	  <div class="step-body" id="s5Body">
+		Baada ya malipo kufanikiwa, <strong>utapokea ujumbe kwenye WhatsApp</strong> ukiwa na link ya kupata code yako.
+	  </div>
+	  <div class="callout">
+		<svg viewBox="0 0 24 24"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+		<div class="callout-text" id="s5Callout">
+		  <strong>Muhimu:</strong> code yako haiji hapa kwenye app. Unapata kwa <strong>WhatsApp</strong> — fungua ujumbe huo, gusa link, na utaona code.
+		</div>
+	  </div>
+	  <img class="step-img" id="s5Photo" loading="lazy" alt="WhatsApp message with the link"
+		   src="https://i.ibb.co/qMrvJDMY/0-F1-F7940-0235-447-C-A109-9-D195-E6105-A1.jpg" />
+	</div>
+
+	<!-- STEP 6 -->
+	<div class="step">
+	  <div class="step-head">
+		<span class="step-num">6</span>
+		<span class="step-title" id="s6Title">Nakili code na uirudishe kwenye app</span>
+	  </div>
+	  <div class="step-body" id="s6Body">
+		Ukifungua link hiyo utaona code. <strong>Nakili code</strong>, kisha rudi kwenye <strong>Pamoko Videos</strong>. Nenda <strong>Account</strong>, bofya <strong>"Ingiza code"</strong>, na ubandike code yako. Bofya <strong>"Tumia"</strong> — ufikiaji wako utafunguka.
+	  </div>
+	  <img class="step-img" id="s6Photo" loading="lazy" alt="Account screen with Enter code"
+		   src="https://i.ibb.co/yc7y0C74/33-B3889-C-3-D65-41-D8-B4-FA-14-CFA90-AB748.jpg" />
+	</div>
+
+	<!-- FAQ -->
+	<div class="faq-section">
+	  <div class="faq-title" id="faqTitle">Maswali ya kawaida</div>
+
+	  <div class="faq-item">
+		<div class="faq-q" id="q1">Nimelipa lakini sijapokea ujumbe wowote</div>
+		<div class="faq-a" id="a1">
+		  Subiri dakika 1–2. Ujumbe hutoka kwa <strong>WhatsApp</strong>. Kama haujapokea, angalia ujumbe wako wa WhatsApp vizuri. Kama bado haujapokea, wasiliana na admin hapa chini.
+		</div>
+	  </div>
+
+	  <div class="faq-item">
+		<div class="faq-q" id="q2">Nina code lakini sijui niweke wapi</div>
+		<div class="faq-a" id="a2">
+		  Fungua app ya Pamoko Videos → nenda kwenye tab ya <strong>Account</strong> → tafuta sehemu ya <strong>"Ingiza code"</strong> → bandika code → bofya <strong>"Tumia"</strong>.
+		</div>
+	  </div>
+
+	  <div class="faq-item">
+		<div class="faq-q" id="q3">Kwenye ukurasa wa malipo, namba ya WhatsApp ni ya nani?</div>
+		<div class="faq-a" id="a3">
+		  Ni namba ambayo unataka <strong>code yako itumwe</strong>. Inaweza kuwa yako, au ya mtu unayemnunulia. Ujumbe wa code utakuja kwenye namba hiyo.
+		</div>
+	  </div>
+
+	  <div class="faq-item">
+		<div class="faq-q" id="q4">Ujumbe wa link unasema "Link expired"</div>
+		<div class="faq-a" id="a4">
+		  Link hiyo ilikuwa ya siku moja tu. Nunua link mpya kutoka kwenye app, na utapokea link mpya kwenye WhatsApp.
+		</div>
+	  </div>
+
+	  <div class="faq-item">
+		<div class="faq-q" id="q5">Ufikiaji wangu unadumu kwa muda gani?</div>
+		<div class="faq-a" id="a5">
+		  Inategemea plan uliyochagua — siku 1, wiki 1, siku 15, au mwezi 1. .
+		</div>
+	  </div>
+	</div>
+
+	<!-- CONTACT -->
+	<div class="contact-section">
+	  <div class="contact-title" id="contactTitle">Bado unahitaji msaada?</div>
+	  <div class="contact-desc" id="contactDesc">Wasiliana nasi kama kuna tatizo lolote na malipo au ufikiaji.</div>
+	  <a class="contact-btn" id="contactBtn" href="https://wa.me/255627209164" target="_blank" rel="noopener">
+		<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2z"/></svg>
+		<span id="contactBtnText">Wasiliana na Admin</span>
+	  </a>
+	</div>
+
+	<div class="footer-note" id="footerNote">
+	  Pamoko Videos · Video zote unazopenda, mahali pamoja.
+	</div>
+
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var SUPABASE_URL = "https://noepicxxityzhcdmbjpd.supabase.co";
+  var SUPABASE_ANON_KEY = "sb_publishable_EpCGv8T1PvmlAs6LGUyAnw_vCWo9mUf";
+
+  var LANG_KEY = "pv_lang";
+  var THEME_KEY = "pv-theme";
+
+  var lang = (localStorage.getItem(LANG_KEY) || "sw").toLowerCase();
+  if (lang !== "en" && lang !== "sw") lang = "sw";
+
+  var theme = localStorage.getItem(THEME_KEY) || "dark";
+  if (theme !== "light" && theme !== "dark") theme = "dark";
+
+  var COPY = {
+	sw: {
+	  eyebrow: "Msaada",
+	  pageTitle: "Jinsi ya Kulipa",
+	  pageSub: "Fuata hatua hizi rahisi jinsi ya kulipia video zote kwenye Pamoko Videos.",
+
+	  s1Title: "Fungua Pamoko Videos",
+	  s1Body: "Fungua <strong>Pamoko Videos</strong> kwenye Telegram. Gusa video yoyote iliyofungwa (yenye alama ya <strong>🔒</strong>).",
+	  s1Photo: "Picha: Skrini ya Home yenye video zilizofungwa",
+
+	  s2Title: "Chagua plan na bofya \"Fungua ukurasa wa malipo\"",
+	  s2Body: "Utapata chaguo la plan. Chagua plan inayokufaa, kisha bofya <strong>\"Fungua ukurasa wa malipo\"</strong>.",
+	  s2Photo: "Picha: Skrini ya plan sheet ikiwa wazi",
+
+	  s3Title: "Weka namba yako ya WhatsApp",
+	  s3Body: "Ukurasa wa malipo wa Snippe utafunguka. Utahitajika kuweka <strong>namba yako ya WhatsApp</strong>.",
+	  s3Callout: "<strong>Muhimu:</strong> weka namba ambayo unataka kupokea code. Inaweza kuwa yako au ya mtu mwingine unayemnunulia.",
+	  s3Photo: "Picha: Ukurasa wa Snippe ukiwa na sehemu ya namba ya WhatsApp",
+
+	  s4Title: "Kamilisha malipo",
+	  s4Body: "Bofya <strong>\"Lipa\"</strong> kwenye Snippe. Utapokea ujumbe wa USSD kwenye simu yako. Weka PIN yako kuthibitisha malipo.",
+
+	  s5Title: "Utapokea ujumbe kwenye WhatsApp",
+	  s5Body: "Baada ya malipo kufanikiwa, <strong>utapokea ujumbe kwenye WhatsApp</strong> ukiwa na link ya kupata code yako.",
+	  s5Callout: "<strong>Muhimu:</strong> code yako haiji hapa kwenye app. Unapata kwa <strong>WhatsApp</strong> — fungua ujumbe huo, gusa link, na utaona code.",
+	  s5Photo: "Picha: Ujumbe wa WhatsApp ukiwa na link",
+
+	  s6Title: "Nakili code na uirudishe kwenye app",
+	  s6Body: "Ukifungua link hiyo utaona code. <strong>Nakili code</strong>, kisha rudi kwenye <strong>Pamoko Videos</strong>. Nenda <strong>Account</strong>, bofya <strong>\"Ingiza code\"</strong>, na ubandike code yako. Bofya <strong>\"Tumia\"</strong> — ufikiaji wako utafunguka.",
+	  s6Photo: "Picha: Skrini ya Account ikiwa na \"Ingiza code\"",
+
+	  faqTitle: "Maswali ya kawaida",
+	  q1: "Nimelipa lakini sijapokea ujumbe wowote",
+	  a1: "Subiri dakika 1–2. Ujumbe hutoka kwa <strong>WhatsApp</strong>. Kama haujapokea, angalia ujumbe wako wa WhatsApp vizuri. Kama bado haujapokea, wasiliana na admin hapa chini.",
+	  q2: "Nina code lakini sijui niweke wapi",
+	  a2: "Fungua app ya Pamoko Videos → nenda kwenye tab ya <strong>Account</strong> → tafuta sehemu ya <strong>\"Ingiza code\"</strong> → bandika code → bofya <strong>\"Tumia\"</strong>.",
+	  q3: "Kwenye ukurasa wa malipo, namba ya WhatsApp ni ya nani?",
+	  a3: "Ni namba ambayo unataka <strong>code yako itumwe</strong>. Inaweza kuwa yako, au ya mtu unayemnunulia. Ujumbe wa code utakuja kwenye namba hiyo.",
+	  q4: "Ujumbe wa link unasema \"Link expired\"",
+	  a4: "Link hiyo ilikuwa ya siku moja tu. Nunua link mpya kutoka kwenye app, na utapokea link mpya kwenye WhatsApp.",
+	  q5: "Ufikiaji wangu unadumu kwa muda gani?",
+	  a5: "Inategemea plan uliyochagua — siku 1, wiki 1, siku 15, au mwezi 1. .",
+
+	  contactTitle: "Bado unahitaji msaada?",
+	  contactDesc: "Wasiliana nasi kama kuna tatizo lolote na malipo au ufikiaji.",
+	  contactBtnText: "Wasiliana na Admin",
+	  footerNote: "Pamoko Videos · "
+	},
+	en: {
+	  eyebrow: "Help",
+	  pageTitle: "How to Pay",
+	  pageSub: "Follow these simple steps to unlock all videos on Pamoko Videos.",
+
+	  s1Title: "Open Pamoko Videos",
+	  s1Body: "Open <strong>Pamoko Videos</strong> on Telegram. Tap any locked video (marked with <strong>🔒</strong>).",
+	  s1Photo: "Photo: Home screen with locked videos",
+
+	  s2Title: "Choose a plan and tap \"Open payment page\"",
+	  s2Body: "You'll see plan options. Pick the plan that suits you, then tap <strong>\"Open payment page\"</strong>.",
+	  s2Photo: "Photo: Plan sheet open",
+
+	  s3Title: "Enter your WhatsApp number",
+	  s3Body: "The Snippe payment page will open. You'll be asked to enter your <strong>WhatsApp number</strong>.",
+	  s3Callout: "<strong>Important:</strong> enter the number where you want to receive the code. It can be yours, or someone else's if you're buying for them.",
+	  s3Photo: "Photo: Snippe page with the WhatsApp number field",
+
+	  s4Title: "Complete the payment",
+	  s4Body: "Tap <strong>\"Pay\"</strong> on Snippe. You'll get a USSD prompt on your phone. Enter your PIN to confirm.",
+
+	  s5Title: "You'll get a WhatsApp message",
+	  s5Body: "After a successful payment, <strong>you'll receive a WhatsApp message</strong> with a link to get your code.",
+	  s5Callout: "<strong>Important:</strong> your code does not come here in the app. It comes via <strong>WhatsApp</strong> — open that message, tap the link, and you'll see the code.",
+	  s5Photo: "Photo: WhatsApp message with the link",
+
+	  s6Title: "Copy the code and return to the app",
+	  s6Body: "Opening that link shows your code. <strong>Copy the code</strong>, return to <strong>Pamoko Videos</strong>. Go to <strong>Account</strong>, tap <strong>\"Enter code\"</strong>, paste your code. Tap <strong>\"Apply\"</strong> — your access unlocks.",
+	  s6Photo: "Photo: Account screen with \"Enter code\"",
+
+	  faqTitle: "Common questions",
+	  q1: "I paid but didn't receive anything",
+	  a1: "Wait 1–2 minutes. The message comes via <strong>WhatsApp</strong>. If you don't see it, check your WhatsApp messages carefully. If it still hasn't arrived, contact the admin below.",
+	  q2: "I have a code but don't know where to enter it",
+	  a2: "Open Pamoko Videos → go to the <strong>Account</strong> tab → find <strong>\"Enter code\"</strong> → paste your code → tap <strong>\"Apply\"</strong>.",
+	  q3: "On the payment page, whose WhatsApp number goes there?",
+	  a3: "The number where you want <strong>your code sent</strong>. It can be yours, or someone else's if you're buying for them. The code message arrives at that number.",
+	  q4: "The link message says \"Link expired\"",
+	  a4: "That link only worked for one day. Buy a new link from the app, and you'll get a fresh one via WhatsApp.",
+	  q5: "How long does my access last?",
+	  a5: "Depends on the plan you chose — 1 day, 1 week, 15 days, or 1 month. It expires 24 hours later for a 1-day plan, and so on.",
+
+	  contactTitle: "Still need help?",
+	  contactDesc: "Reach out if you're having trouble with payment or access.",
+	  contactBtnText: "Contact Admin",
+	  footerNote: "Pamoko Videos · "
+	}
+  };
+
+  function T(key) {
+	return (COPY[lang] && COPY[lang][key]) || (COPY.sw && COPY.sw[key]) || key;
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  function applyCopy() {
+	$("eyebrow").textContent = T("eyebrow");
+	$("pageTitle").textContent = T("pageTitle");
+	$("pageSub").textContent = T("pageSub");
+
+	$("s1Title").textContent = T("s1Title");
+	$("s1Body").innerHTML = T("s1Body");
+	$("s1Photo").alt = T("s1Photo");
+
+	$("s2Title").textContent = T("s2Title");
+	$("s2Body").innerHTML = T("s2Body");
+	$("s2Photo").alt = T("s2Photo");
+
+	$("s3Title").textContent = T("s3Title");
+	$("s3Body").innerHTML = T("s3Body");
+	$("s3Callout").innerHTML = T("s3Callout");
+	$("s3Photo").alt = T("s3Photo");
+
+	$("s4Title").textContent = T("s4Title");
+	$("s4Body").innerHTML = T("s4Body");
+
+	$("s5Title").textContent = T("s5Title");
+	$("s5Body").innerHTML = T("s5Body");
+	$("s5Callout").innerHTML = T("s5Callout");
+	$("s5Photo").alt = T("s5Photo");
+
+	$("s6Title").textContent = T("s6Title");
+	$("s6Body").innerHTML = T("s6Body");
+	$("s6Photo").alt = T("s6Photo");
+
+	$("faqTitle").textContent = T("faqTitle");
+	$("q1").textContent = T("q1");
+	$("a1").innerHTML = T("a1");
+	$("q2").textContent = T("q2");
+	$("a2").innerHTML = T("a2");
+	$("q3").textContent = T("q3");
+	$("a3").innerHTML = T("a3");
+	$("q4").textContent = T("q4");
+	$("a4").innerHTML = T("a4");
+	$("q5").textContent = T("q5");
+	$("a5").innerHTML = T("a5");
+
+	$("contactTitle").textContent = T("contactTitle");
+	$("contactDesc").textContent = T("contactDesc");
+	$("contactBtnText").textContent = T("contactBtnText");
+	$("footerNote").textContent = T("footerNote");
+
+	// Language buttons active state
+	document.querySelectorAll(".lang-sw button").forEach(function (b) {
+	  b.classList.toggle("active", b.getAttribute("data-lang") === lang);
+	});
+
+	document.documentElement.setAttribute("lang", lang);
+  }
+
+  function applyTheme() {
+	if (theme === "light") {
+	  document.documentElement.setAttribute("data-theme", "light");
+	} else {
+	  document.documentElement.removeAttribute("data-theme");
+	}
+	// Update icon: moon for dark, sun for light
+	var icon = $("themeIcon");
+	if (!icon) return;
+	if (theme === "light") {
+	  icon.innerHTML = '<circle cx="12" cy="12" r="4" class="icon-stroke"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" class="icon-stroke"/>';
+	} else {
+	  icon.innerHTML = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" class="icon-stroke"/>';
+	}
+  }
+
+  function setLang(l) {
+	if (l !== "en" && l !== "sw") return;
+	lang = l;
+	localStorage.setItem(LANG_KEY, lang);
+	applyCopy();
+  }
+
+  function setTheme(t) {
+	theme = (t === "light") ? "light" : "dark";
+	localStorage.setItem(THEME_KEY, theme);
+	applyTheme();
+  }
+
+  function wire() {
+	$("langSw").addEventListener("click", function () { setLang("sw"); });
+	$("langEn").addEventListener("click", function () { setLang("en"); });
+	$("themeBtn").addEventListener("click", function () {
+	  setTheme(theme === "light" ? "dark" : "light");
+	});
+	$("closeBtn").addEventListener("click", function () {
+	  window.location.href = "index.html";
+	});
+
+	// Contact button: try to load WhatsApp contact from pv-public bootstrap
+	loadContact();
+  }
+
+  async function loadContact() {
+	try {
+	  var res = await fetch(SUPABASE_URL + "/functions/v1/pv-public", {
+		method: "POST",
+		headers: {
+		  "Content-Type": "application/json",
+		  "apikey": SUPABASE_ANON_KEY,
+		  "Authorization": "Bearer " + SUPABASE_ANON_KEY
+		},
+		body: JSON.stringify({ action: "bootstrap" })
+	  });
+	  var data = await res.json();
+	  if (!data.ok || !data.data) return;
+	  var contacts = data.data.contacts || [];
+	  var wa = null, tg = null;
+	  for (var i = 0; i < contacts.length; i++) {
+		if (!wa && contacts[i].platform === "whatsapp") wa = contacts[i];
+		if (!tg && contacts[i].platform === "telegram") tg = contacts[i];
+	  }
+	  var chosen = wa || tg;
+	  if (!chosen) return;
+	  var btn = $("contactBtn");
+	  btn.setAttribute("href", chosen.value);
+	  // Set icon based on platform
+	  var iconSvg = wa
+		? '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2z"/></svg>'
+		: '<svg viewBox="0 0 24 24"><path d="M22 3L2 11l5 2 2 6 3-4 6 4 4-16z"/></svg>';
+	  btn.innerHTML = iconSvg + '<span id="contactBtnText">' + T("contactBtnText") + '</span>';
+	} catch (e) { /* ignore */ }
+  }
+
+  function boot() {
+	applyTheme();
+	applyCopy();
+	wire();
+  }
+
+  if (document.readyState === "loading") {
+	document.addEventListener("DOMContentLoaded", boot);
+  } else {
+	boot();
+  }
+})();
+</script>
+</body>
+</html>
